@@ -1,0 +1,53 @@
+1) Administración de usuarios y permisos
+
+-- Usuario Administrador:
+
+CREATE USER 'administrador'@'localhost' IDENTIFIED BY abc123
+GRANT
+SELECT ON biblioteca.Libros, ALTER ON biblioteca.Libros, DELETE ON biblioteca.Libros,
+SELECT ON biblioteca.Generos, DELETE ON biblioteca.Generos,
+SELECT ON biblioteca.Usuarios, 
+SELECT ON biblioteca.Prestamos, ALTER ON biblioteca.Prestamos,
+SELECT ON biblioteca.Multas
+TO administrador;
+
+-- Usuario Bibliotecario:
+CREATE USER 'bibliotecario'@'localhost' IDENTIFIED BY BliotecaET24DE17
+GRANT
+SELECT ON biblioteca.Libros,
+INSERT ON biblioteca.Prestamos,
+INSERT ON biblioteca.Devoluciones,
+SELECT ON biblioteca.Usuarios,
+INSERT ON bibliotecas.Prestamos
+TO bibliotecario;
+
+REVOKE
+DELETE ON biblioteca.Libros,
+ALTER ON biblioteca.Autores,
+DELETE ON biblioteca.Usuarios,
+ALTER biblioteca.
+FROM bibliotecario;
+
+-- Usuario Consulta:
+CREATE USER 'consulta'@'localhost'
+
+DELMITER //
+CREATE FUNCTION disponibilidad(FechaDevolucion DATE)
+RETURNS VARCHAR(20)
+DETERMINISTIC
+BEGIN
+  IF FechaDevolucion IS NULL THEN
+    RETURN 'Disponible' ;
+  ELSE
+    RETURN 'No disponible' ;
+  END IF ;
+END //
+DELIMITER ;
+
+CREATE VIEW consultas_libros
+AS l.Nombre, a.Nombre, disponibilidad
+FROM Libros l JOIN Autores a ON l.AutorID = a.AutorID
+
+GRANT
+SELECT ON consultas_libros
+TO consulta;
