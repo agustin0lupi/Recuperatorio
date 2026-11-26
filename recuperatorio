@@ -68,7 +68,9 @@ BEGIN
   IF @genero_id IS NOT EQUALS Generos.GeneroID THEN
     Crear_Genero
   END IF ;
-  IF @ISBN IS NOT EQUALS
+  IF @ISBN IS EQUALS Libros.ISBN THEN
+    
+  END IF;
 END ;
 Exec RegistrarLibroCompleto
 
