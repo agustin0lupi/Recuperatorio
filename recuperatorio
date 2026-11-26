@@ -54,8 +54,12 @@ TO consulta;
 
 -- Realizar todos lo necesario para poder crear los usuarios --
 1-
-CREATE PROCEDURE RegistrarLibroCompleto()
-@nombre_libro VARCHAR(50)
+CREATE PROCEDURE RegistrarLibroCompleto
+@titulo VARCHAR(50)
+@ISBN
+@cant_ejemplares INT
 BEGIN
-
+  
 END ;
+
+Exec RegistrarLibroCompleto
