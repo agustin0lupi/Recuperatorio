@@ -51,3 +51,11 @@ FROM Libros l JOIN Autores a ON l.AutorID = a.AutorID
 GRANT
 SELECT ON consultas_libros
 TO consulta;
+
+-- Realizar todos lo necesario para poder crear los usuarios --
+1-
+CREATE PROCEDURE RegistrarLibroCompleto()
+@nombre_libro VARCHAR(50)
+BEGIN
+
+END ;
