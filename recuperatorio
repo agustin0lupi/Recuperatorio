@@ -69,8 +69,11 @@ BEGIN
     Crear_Genero
   END IF ;
   IF @ISBN IS EQUALS Libros.ISBN THEN
-    
+    SIGNAL SQLSTATE '45000'
+    SET MESSAGE_TEXT = 'La edad no parece válida';
   END IF;
+  INSERT INTO Libros(Titulo, AutorID, GeneroID, AnioPublicacion, ISBN) VALUES(@titulo, @autor_id, @genero_id, @año_publicacion) ;
+
 END ;
 Exec RegistrarLibroCompleto
 
@@ -85,6 +88,6 @@ Exec Crear_Autor "jose" "argentino"
 CREATE PROCEDURE Crear_Genero
 @nombre VARCHAR(50)
 BEGIN
-  INSERT INTO Autores(nombre) VALUES (@nombre) ;
+  INSERT INTO Geberos(nombre) VALUES (@nombre) ;
 END ;
 Exec Crear_Genero "accion"
