@@ -65,12 +65,24 @@ BEGIN
   IF @autor_id IS NOT EQUALS Autores.AutorID THEN
     Crear_Autor ;
   END IF ;
+  IF @genero_id IS NOT EQUALS Generos.GeneroID THEN
+    Crear_Genero
+  END IF ;
+  IF @ISBN IS NOT EQUALS
 END ;
 Exec RegistrarLibroCompleto
 
 CREATE PROCEDURE Crear_Autor
 @nombre VARCHAR(50)
+@nacionalidad VARCHAR(50)
+BEGIN
+  INSERT INTO Autores(Nombre, Nacionalidad) VALUES (@nombre, @nacionalidad) ;
+END ;
+Exec Crear_Autor "jose" "argentino"
+
+CREATE PROCEDURE Crear_Genero
+@nombre VARCHAR(50)
 BEGIN
   INSERT INTO Autores(nombre) VALUES (@nombre) ;
 END ;
-Exec Crear_Autor "jose"
+Exec Crear_Genero "accion"
