@@ -56,10 +56,21 @@ TO consulta;
 1-
 CREATE PROCEDURE RegistrarLibroCompleto
 @titulo VARCHAR(50)
-@ISBN
+@autor_id INT
+@genero_id INT
+@año_publicacion INT
+@ISBN VARCHAR(20)
 @cant_ejemplares INT
 BEGIN
-  
+  IF @autor_id IS NOT EQUALS Autores.AutorID THEN
+    Crear_Autor ;
+  END IF ;
 END ;
-
 Exec RegistrarLibroCompleto
+
+CREATE PROCEDURE Crear_Autor
+@nombre VARCHAR(50)
+BEGIN
+  INSERT INTO Autores(nombre) VALUES (@nombre) ;
+END ;
+Exec Crear_Autor "jose"
