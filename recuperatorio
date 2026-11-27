@@ -63,17 +63,17 @@ CREATE PROCEDURE RegistrarLibroCompleto
 @cant_ejemplares INT
 BEGIN
   IF @autor_id IS NOT EQUALS Autores.AutorID THEN
-    Crear_Autor ;
+    Crear_Autor() ;
   END IF ;
   IF @genero_id IS NOT EQUALS Generos.GeneroID THEN
-    Crear_Genero
+    Crear_Genero() ;
   END IF ;
   IF @ISBN IS EQUALS Libros.ISBN THEN
     SIGNAL SQLSTATE '45000'
     SET MESSAGE_TEXT = 'La edad no parece válida';
   END IF;
   INSERT INTO Libros(Titulo, AutorID, GeneroID, AnioPublicacion, ISBN) VALUES(@titulo, @autor_id, @genero_id, @año_publicacion) ;
-  INSERT INTO Ejemplares(Precio, LibroID, CodigoEjemplar, FechaAlta, Estado) VALUES(10000, )
+  INSERT INTO Ejemplares(Precio, Estado) VALUES(Ejemplarios.Precio * @cant_ejemplares, DISPONIBLE) ;
 END ;
 Exec RegistrarLibroCompleto
 
@@ -92,18 +92,78 @@ BEGIN
 END ;
 Exec Crear_Genero "accion"
 
+
+
 2-
-CREATE PROCEDURE GestionarPrestaml
-@usuario_id
-@ejemplar_id
+CREATE PROCEDURE GestionarPrestamO
+@usuario_id INT
+@ejemplar_id INT
 BEGIN
-  
+  IF @usuario_id NOT IN Usuarios.UsuarioID THEN
+    SIGNAL SQLSTATE '45000'
+    SET MESSAGE_TEXT = 'Usuario deseado no existe';
+  END IF ;
+  IF @ejemplar_id IS NOT IN Ejemplares.EjemplarID THEN
+    SIGNAL SQLSTATE '45000'
+    SET MESSAGE_TEXT = 'Ejemplar deseado no esta disponible';
+  END IF ;
+  Confirmacion(@usuario_id) ;
+  IF @usuario_id IS NOT IN Usuarios.UsuarioID THEN
+    INSERT INTO Prestamos(UsuarioID, FechaPrestamo) VALUES(@usuario_id, DATETIME.NOW) ;
+  END IF ;
+  IF Ejemplares.EjemplarID IS EQUALS @ejemplar_id THEN
+    UPDATE Ejemplares SET Estado = 'PRESTADO' ;
+  END IF;
 END ;
 
+DELIMITER //
+CREATE FUNCTION Confirmacion(@usario_id INT)
+RETURNS INT
+DETERMINISTIC
+BEGIN
+  SELECT Usuarios.UsuarioID FROM Usuarios
+  JOIN Prestamos ON Usuarios.UsuarioID = Prestamos.UsuarioID
+  JOIN Multas ON Usuarios.UsuarioID != Multas.UsuarioID
+  WHERE COUNT(Prestamos.UsuarioID) < 3 AND Usuarios.UsarioID AND UsuarioID = @usuario_id ;
+  ;
+END //
+DELIMITER ;
 
+
+
+3-
+CREATE PROCEDURE ProcesarDevolucion
+@prestamo_id INT
+BEGIN
+  IF @prestamo_id IN Prestamos.PrestamoID THEN
+    CrearPrestamo(@prestamo_id)
+  END IF ;
+  UPDATE Ejemplares SET Estado = 'DISPONIBLE' WHERE Ejemplares.PrestamoID = @prestamo_id
+END ;
+
+CREATE PROCEDURE CrearPrestamo(@prestamo_id INT)
+@fecha_devolucion DATE
+@atraso DATE
+BEGIN
+  UPDATE FechaDevolucion VALUES(@fecha_devolucion) ;
+  IF Prestramos.FechaDevolucion > @atraso THEN
+    CrearMulta(Prestamos.FechaDevolucion, @prestamoID)
+  END IF ;
+END ;
+
+CREATE PROCEDURE CrearMulta(Prestamos.FechaDevolucion DATE, @prestamoID INT)
+BEGIN
+  INSERT INTO Multas(PrestamoID, FechaGeneracion) VALUES(@prestamo_id ,Prestamos.FechaDevolucion) 
+END ;
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------
 -- Cursogramas --
 1-
 DECLARE InformeActividadUsuarios CURSOR FOR
   SELECT 
-
+    
 DELLOCATE ControlarPrestamos
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+-- Triggers --
+1-
