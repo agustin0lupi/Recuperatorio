@@ -73,7 +73,7 @@ BEGIN
     SET MESSAGE_TEXT = 'La edad no parece válida';
   END IF;
   INSERT INTO Libros(Titulo, AutorID, GeneroID, AnioPublicacion, ISBN) VALUES(@titulo, @autor_id, @genero_id, @año_publicacion) ;
-
+  INSERT INTO Ejemplares(Precio, LibroID, CodigoEjemplar, FechaAlta, Estado) VALUES(10000, )
 END ;
 Exec RegistrarLibroCompleto
 
@@ -91,3 +91,19 @@ BEGIN
   INSERT INTO Geberos(nombre) VALUES (@nombre) ;
 END ;
 Exec Crear_Genero "accion"
+
+2-
+CREATE PROCEDURE GestionarPrestaml
+@usuario_id
+@ejemplar_id
+BEGIN
+  
+END ;
+
+
+-- Cursogramas --
+1-
+DECLARE InformeActividadUsuarios CURSOR FOR
+  SELECT 
+
+DELLOCATE ControlarPrestamos
