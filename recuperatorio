@@ -164,6 +164,15 @@ DECLARE InformeActividadUsuarios CURSOR FOR
     
 DELLOCATE ControlarPrestamos
 
+DELIMITER //
+CREATE FUNCTION TotalDias()
+RETURNS INT
+DETERMINISTIC
+BEGIN
+  
+END ;
+DELIMITER ;
+
 --------------------------------------------------------------------------------------------------------------------------------------------------------
 -- Triggers --
 1-
