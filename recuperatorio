@@ -181,6 +181,6 @@ CREATE FUNCTION CrearPrestamo(NuevoPrestamo INT, NuevoUsuario INT)
 RETURNS INT
 DETERMINISTIC
 BEGIN
-  SELECT Usuarios.UsuarioID FROM Usuarios JOIN Multas ON Multas.UsuarioID IS NOT Usuarios.UsuarioID WHERE Multas.PrestamoID = NuevoPrestamo AND Usuarios.UsuarioID = NuevoUsuario;
+  SELECT Usuarios.UsuarioID FROM Usuarios JOIN Multas ON Multas.UsuarioID != Usuarios.UsuarioID WHERE Multas.PrestamoID = NuevoPrestamo AND Usuarios.UsuarioID = NuevoUsuario;
 END //
 DELIMITER ;
