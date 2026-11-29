@@ -193,7 +193,6 @@ BEFORE AFTER INSERT TO Prestamos
 FOR EACH ROW
 BEGIN
   UPDATE Ejemplar SET Estado = 'DISPNOBLE' WHERE UsuarioID = Usuarios.UsuarioID AND LibroID = Libros.LibroID
-  END IF ;
 END ;
 
 
@@ -230,4 +229,9 @@ DELIMITER ;
 
 
 5-
-.
+CREATE TRIGGER ControlMultas
+AFTER INSERT ON Multas
+FOR EACH ROW
+BEGIN
+  
+END ;
