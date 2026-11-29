@@ -202,7 +202,8 @@ CREATE TRIGGER ControlarDevolucion
 AFTER UPDATE ON Prestamos
 FOR EACH ROW
 BEGIN
-  
+  UPDATE Prestamos SET FechaPrestamo = OLD.FechaPrestamo WHERE OLD.FechaPrestamo < FechaDevolucion ;
+  ALTER TABLE Ejemplares
 END ;
 
 
