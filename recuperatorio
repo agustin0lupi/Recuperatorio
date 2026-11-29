@@ -188,12 +188,24 @@ DELIMITER ;
 
 
 2-
-.
+CREATE TRIGGER ActualizarEjemplar
+BEFORE AFTER INSERT TO Prestamos
+FOR EACH ROW
+BEGIN
+  UPDATE Ejemplar SET Estado = 'DISPNOBLE' WHERE UsuarioID = Usuarios.UsuarioID AND LibroID = Libros.LibroID
+  END IF ;
+END ;
 
 
 
 3-
-.
+CREATE TRIGGER ControlarDevolucion
+AFTER UPDATE ON Prestamos
+FOR EACH ROW
+BEGIN
+  
+END ;
+
 
 
 
