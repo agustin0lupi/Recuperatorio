@@ -188,11 +188,13 @@ DELIMITER ;
 
 
 2-
+ALTER TABLE Ejemplares ADD CantidadEjemplares INT ;
+
 CREATE TRIGGER ActualizarEjemplar
 BEFORE AFTER INSERT TO Prestamos
 FOR EACH ROW
 BEGIN
-  UPDATE Ejemplar SET Estado = 'DISPNOBLE' WHERE UsuarioID = Usuarios.UsuarioID AND LibroID = Libros.LibroID
+  UPDATE Ejemplares SET Estado = 'DISPNOBLE' AND CantidadEjemplares = 7 WHERE UsuarioID = Usuarios.UsuarioID AND LibroID = Libros.LibroID ;
 END ;
 
 
@@ -203,7 +205,7 @@ AFTER UPDATE ON Prestamos
 FOR EACH ROW
 BEGIN
   UPDATE Prestamos SET FechaPrestamo = OLD.FechaPrestamo WHERE OLD.FechaPrestamo < FechaDevolucion ;
-  ALTER TABLE Ejemplares
+  UPDATE Ejemplares SET Estado = 'DISPONIBLE'  WHERE EjemplarID = OLD.Prestamos.PrestamoID
 END ;
 
 
