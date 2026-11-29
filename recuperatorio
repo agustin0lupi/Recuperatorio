@@ -159,6 +159,13 @@ END ;
 --------------------------------------------------------------------------------------------------------------------------------------------------------
 -- Cursogramas --
 1-
+CREATE PROCEDURE InformeActividadUsuarios
+@FechaInicio DATE,
+@FechaFin DATE
+BEGIN
+
+END ; 
+
 DECLARE InformeActividadUsuarios CURSOR FOR
   SELECT 
     
@@ -169,7 +176,7 @@ CREATE FUNCTION TotalDias()
 RETURNS INT
 DETERMINISTIC
 BEGIN
-  
+  SELECT COUNT(LibroID) FROM Prestamos WHERE Estado = 'DANADO' 
 END ;
 DELIMITER ;
 
