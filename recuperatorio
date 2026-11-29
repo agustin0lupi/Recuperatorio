@@ -172,7 +172,7 @@ BEFORE INSERT TO Prestamos
 FOR EACH ROW
 BEGIN
   IF Ejemplares.EjemplarID IS NOT NULL AND Ejemplares.Estado IS EQUALS 'DISPONIBLE' AND CrearPrestamo(NEW.PrestamoID, NEW.UsuariosID) THEN
-     INSERT INTO Prestamos(LibroID, UsuarioID, FechaPrestamo, FechaDevolucion) VALUES(NEW.LibroID, NEW.UsuarioID, NEW.FechaPrestamo, NEW.FechaDevolucion)
+     INSERT INTO Prestamos(LibroID, UsuarioID, FechaPrestamo, FechaDevolucion) VALUES(NEW.LibroID, NEW.UsuarioID, NEW.FechaPrestamo, NEW.FechaDevolucion) ;
   END IF ;
 END ;
 
@@ -181,6 +181,41 @@ CREATE FUNCTION CrearPrestamo(NuevoPrestamo INT, NuevoUsuario INT)
 RETURNS INT
 DETERMINISTIC
 BEGIN
-  SELECT Usuarios.UsuarioID FROM Usuarios JOIN Multas ON Multas.UsuarioID != Usuarios.UsuarioID WHERE Multas.PrestamoID = NuevoPrestamo AND Usuarios.UsuarioID = NuevoUsuario;
+  SELECT Usuarios.UsuarioID FROM Usuarios JOIN Multas ON Multas.UsuarioID != Usuarios.UsuarioID WHERE Multas.PrestamoID = NuevoPrestamo AND Usuarios.UsuarioID = NuevoUsuario ;
 END //
 DELIMITER ;
+
+
+
+2-
+.
+
+
+
+3-
+.
+
+
+
+4-
+CREATE TRIGGER EliminarLibros
+BEFORE DELETE ON Libros
+FOR EACH ROW
+BEGIN
+  IF EjemplarID IS IN Ejemplares.EjemplarID AND PrestamoID IS IN Prestamos.PrestamoID AND (NEW.LibrosID) IS EQUALS 'DANADO' THEN
+    DELETE FROM Libros WHERE NEW.LibrosID = LibrosID
+  END IF ;
+END ;
+
+DELIMITER //
+CREATE FUNCTION Confirmar(IDLibro INT)
+RETURNS VARCHAR(50)
+BEGIN
+  SELECT Estado FROM Prestamos WHERE Estado = 'DANADO' AND LibroID = IDLibro ;
+END //
+DELIMITER ;
+
+
+
+5-
+.
