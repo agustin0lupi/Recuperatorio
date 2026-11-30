@@ -163,20 +163,24 @@ CREATE PROCEDURE InformeActividadUsuarios
 @FechaInicio DATE,
 @FechaFin DATE
 BEGIN
-
+  
 END ; 
 
 DECLARE InformeActividadUsuarios CURSOR FOR
-  SELECT 
+  SELECT Usuarios.Nombre, COUNT(Prestamos.UsuarioID), COUNT(Multas.UsuarioID), WHERE TotalDias(Prestamos.LibroID) = 'DANADO'
+    DECLARE @nombre VARCHAR(50)
+    DECLARE @cantusers INT
+    DECLARE @cantmultas INT
+    OPEN
     
 DELLOCATE ControlarPrestamos
 
 DELIMITER //
-CREATE FUNCTION TotalDias()
+CREATE FUNCTION TotalDias(IDLibro INT)
 RETURNS INT
 DETERMINISTIC
 BEGIN
-  SELECT COUNT(LibroID) FROM Prestamos WHERE Estado = 'DANADO' 
+  SELECT COUNT(LibroID) FROM Prestamos WHERE Estado = 'DANADO' AND IDLibro = LibroID
 END ;
 DELIMITER ;
 
