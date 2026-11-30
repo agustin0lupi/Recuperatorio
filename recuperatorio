@@ -124,6 +124,7 @@ BEGIN
   SELECT Usuarios.UsuarioID FROM Usuarios
   JOIN Prestamos ON Usuarios.UsuarioID = Prestamos.UsuarioID
   JOIN Multas ON Usuarios.UsuarioID != Multas.UsuarioID
+    DECLARE @
   WHERE COUNT(Prestamos.UsuarioID) < 3 AND Usuarios.UsarioID AND UsuarioID = @usuario_id ;
   ;
 END //
