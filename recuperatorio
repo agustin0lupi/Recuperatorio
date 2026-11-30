@@ -166,12 +166,19 @@ BEGIN
   
 END ; 
 
-DECLARE InformeActividadUsuarios CURSOR FOR
-  SELECT Usuarios.Nombre, COUNT(Prestamos.UsuarioID), COUNT(Multas.UsuarioID), WHERE TotalDias(Prestamos.LibroID) = 'DANADO'
+DECLARE ControlarPrestamos CURSOR FOR
+  SELECT Usuarios.Nombre, COUNT(Prestamos.UsuarioID), COUNT(Multas.UsuarioID), Multas.Monto FROM Usuarios JOIN Multas ON Usuarios.UsarioID = Multas.UsuarioID JOIN Prestamos ON Usuarios.UsuarioID = Prestamos.UsuarioID WHERE TotalDias(Prestamos.LibroID) = 'DANADO'
     DECLARE @nombre VARCHAR(50)
     DECLARE @cantusers INT
     DECLARE @cantmultas INT
-    OPEN
+    DECLARE @precio INT
+    OPEN ControlarPrestamos ;
+      FETCH NEXT FROM ControlarPrestamos INTO @nombre, @cantusers, @cantmultas, @precio ;
+      BEGIN
+        SELECT @nombre AS 'Nombre', @cantusers AS 'Usuarios', @cantmultas AS 'Multas', @precio AS 'Precio' ;
+        SET @precio = @precio * @cantmultas ;
+      END ;
+    CLOSE ControlarPrestamos ;
     
 DELLOCATE ControlarPrestamos
 
@@ -184,6 +191,25 @@ BEGIN
 END ;
 DELIMITER ;
 
+
+
+2-
+DECLARE InformeUsoLibros CURSOR FOR
+  SELECT COUNT(Libros.LibroID) FROM Libros JOIN Ejemplares ON Ejemplares.LibroID = Libro.LibroID 
+
+DELIMITER //
+CREATE FUNCTION PromedioDias
+RETURNS INT
+DETERMINISTIC
+BEGIN
+  SELECT AVG(Ejemplares.FechaPrestamo) FROM Ejemplares WHERE 
+END //
+DELIMITER ;
+
+
+
+3-
+.
 --------------------------------------------------------------------------------------------------------------------------------------------------------
 -- Triggers --
 1-
