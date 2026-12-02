@@ -218,7 +218,7 @@ CREATE TRIGGER ControlarPrestamo
 BEFORE INSERT TO Prestamos
 FOR EACH ROW
 BEGIN
-  IF Ejemplares.EjemplarID IS NOT NULL AND Ejemplares.Estado IS EQUALS 'DISPONIBLE' AND CrearPrestamo(NEW.PrestamoID, NEW.UsuariosID) THEN
+  IF Ejemplares.EjemplarID IS NOT NULL AND Ejemplares.Estado IS EQUALS 'DISPONIBLE' AND CrearPrestamo(NEW.PrestamoID, NEW.UsuariosID) = TRUE THEN
      INSERT INTO Prestamos(LibroID, UsuarioID, FechaPrestamo, FechaDevolucion) VALUES(NEW.LibroID, NEW.UsuarioID, NEW.FechaPrestamo, NEW.FechaDevolucion) ;
   END IF ;
 END ;
@@ -228,7 +228,11 @@ CREATE FUNCTION CrearPrestamo(NuevoPrestamo INT, NuevoUsuario INT)
 RETURNS INT
 DETERMINISTIC
 BEGIN
-  SELECT Usuarios.UsuarioID FROM Usuarios JOIN Multas ON Multas.UsuarioID != Usuarios.UsuarioID WHERE Multas.PrestamoID = NuevoPrestamo AND Usuarios.UsuarioID = NuevoUsuario ;
+  IF Usuarios.UsuarioID FROM Usuarios JOIN Multas ON Multas.UsuarioID != Usuarios.UsuarioID WHERE Multas.PrestamoID = NuevoPrestamo AND Usuarios.UsuarioID = NuevoUsuario THEN
+    RETURN TRUE ;
+  ELSE 
+    RETURN FALSE ;
+  END IF ;
 END //
 DELIMITER ;
 
@@ -241,7 +245,7 @@ CREATE TRIGGER ActualizarEjemplar
 BEFORE AFTER INSERT TO Prestamos
 FOR EACH ROW
 BEGIN
-  UPDATE Ejemplares SET Estado = 'DISPNOBLE' AND CantidadEjemplares = 7 WHERE UsuarioID = Usuarios.UsuarioID AND LibroID = Libros.LibroID ;
+  UPDATE Ejemplares SET Estado = 'PRESTADO' AND CantidadEjemplares - 1 WHERE UsuarioID = Usuarios.UsuarioID AND LibroID = Libros.LibroID ;
 END ;
 
 
@@ -263,7 +267,7 @@ CREATE TRIGGER EliminarLibros
 BEFORE DELETE ON Libros
 FOR EACH ROW
 BEGIN
-  IF EjemplarID IS IN Ejemplares.EjemplarID AND PrestamoID IS IN Prestamos.PrestamoID AND (NEW.LibrosID) IS EQUALS 'DANADO' THEN
+  IF EjemplarID IS IN Ejemplares.EjemplarID AND PrestamoID IS IN Prestamos.PrestamoID AND (NEW.LibrosID) IS TRUE THEN
     DELETE FROM Libros WHERE NEW.LibrosID = LibrosID
   END IF ;
 END ;
@@ -272,16 +276,23 @@ DELIMITER //
 CREATE FUNCTION Confirmar(IDLibro INT)
 RETURNS VARCHAR(50)
 BEGIN
-  SELECT Estado FROM Prestamos WHERE Estado = 'DANADO' AND LibroID = IDLibro ;
+  SELECT Estado FROM Prestamos WHERE Estado = 'PRESTADO' AND LibroID = IDLibro ;
 END //
 DELIMITER ;
 
 
 
 5-
+ALTER TABLE Usuarios ADD CantidadMultas INT, Estado ENUM('HABILITADO','BLOQUEADO') DEFAULT 'HABILITADO';
+INSERT INTO Usuarios(CantidadMultas) VALUES(SELECT COUNT(Multas.UsuariosID) FROM Multas JOIN Usuarios ON Usuarios.UsuarioID = Multas.UsuarioID) ;
+
 CREATE TRIGGER ControlMultas
 AFTER INSERT ON Multas
 FOR EACH ROW
 BEGIN
-  
+  IF Usuarios.UsuarioID FROM Usuarios JOIN Multas ON Multas.UsuarioID = Usuarios.UsuarioID THEN
+    Estado = 'BLOQUEADO' ;
+  ELSE
+    Estado = 'HABILITADO' ;
+  END IF ;
 END ;
